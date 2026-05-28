@@ -1,113 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Find The Real BIBUS</title>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Francisca!</title>
   <style>
-    body {
+    html, body {
       margin: 0;
-      overflow: hidden;
-      position: relative;
-      height: 100vh;
-      width: 100vw;
-      background-color: #fff5f8;
-      background-image: url('hello2.jpg');
-      background-size: cover;                 
-      background-position: center;            
-      background-repeat: no-repeat;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      color: #00ccff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url('back.gif') no-repeat center center fixed;
+      background-size: cover;
     }
 
-    .image-container {
-      position: absolute;
-      cursor: pointer;
-      transition: all 1s ease; /* Smooth movement */
+    .birthday-text {
+      font-size: 30px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      z-index: 1;
+      max-width: 90%;
+      line-height: 1.6;
+      text-shadow: 2px 2px 4px #000, 0 0 10px #0000ff;
+      animation: bounce 2s infinite ease-in-out;
     }
 
-    .image-container img {
-      width: 80px;
-      height: auto;
-      transition: opacity 0.3s ease;
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
     }
 
-    .image-container img.disappear {
-      opacity: 0;
-      pointer-events: none;
+    .birthday-text a {
+      color: red;
+      text-decoration: none;
+      font-weight: bold;
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    .birthday-text a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px red, 0 0 10px red, 0 0 15px orange;
+      }
+      to {
+        text-shadow: 0 0 10px yellow, 0 0 20px red, 0 0 30px orange;
+      }
+    }
+
+    img {
+      max-height: 400px;
+      width: auto;
+      z-index: 1;
     }
   </style>
 </head>
 <body>
-
-<script>
-  const totalImages = 20;
-  const imageSize = 80;
-  const padding = 10;
-  const correctIndex = Math.floor(Math.random() * totalImages);
-  const placedRects = [];
-  const speed = 2000; // Time in ms to wait before moving an image again (2 seconds)
-
-  function doesOverlap(x, y) {
-    return placedRects.some(rect => {
-      return (
-        x < rect.x + imageSize + padding &&
-        x + imageSize + padding > rect.x &&
-        y < rect.y + imageSize + padding &&
-        y + imageSize + padding > rect.y
-      );
-    });
-  }
-
-  function getSafePosition() {
-    let x, y, attempts = 0;
-    do {
-      x = Math.floor(Math.random() * (window.innerWidth - imageSize));
-      y = Math.floor(Math.random() * (window.innerHeight - imageSize));
-      attempts++;
-      if (attempts > 500) break; // avoid infinite loop
-    } while (doesOverlap(x, y));
-    placedRects.push({ x, y });
-    return { x, y };
-  }
-
-  // Function to move images randomly every few seconds
-  function moveImage(container) {
-    setInterval(() => {
-      const newX = Math.floor(Math.random() * (window.innerWidth - imageSize));
-      const newY = Math.floor(Math.random() * (window.innerHeight - imageSize));
-      container.style.left = `${newX}px`;
-      container.style.top = `${newY}px`;
-    }, speed);
-  }
-
-  for (let i = 0; i < totalImages; i++) {
-    const container = document.createElement('div');
-    container.classList.add('image-container');
-
-    const { x, y } = getSafePosition();
-    container.style.left = `${x}px`;
-    container.style.top = `${y}px`;
-
-    const img = document.createElement('img');
-    img.src = 'button.png';
-
-    if (i === correctIndex) {
-      const link = document.createElement('a');
-      link.href = '3.htm';
-      link.appendChild(img);
-      container.appendChild(link);
-    } else {
-      img.addEventListener('click', () => {
-        img.classList.add('disappear');
-      });
-      container.appendChild(img);
-    }
-
-    // Start moving images randomly
-    moveImage(container);
-
-    document.body.appendChild(container);
-  }
-</script>
-
+  <div class="birthday-text">
+    Happy Birthday Francisca! <br>
+    Click <a href="3.htm">ME</a> to go to the next page!
+  </div>
+  <img src="hb.png" alt="Birthday Image">
 </body>
 </html>
